@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchTrade, confirmPayment, releaseCrypto } from './store/slices/tradesSlice';
-import TradeSteps from './components/TradeSteps';
+import { fetchTrade, confirmPayment, releaseCrypto } from '../store/slices/tradesSlice';
+import TradeSteps from '../components/TradeSteps';
+import { AppDispatch } from '../store'; // Импортируем тип
 
 const TradePage = () => {
   const { id } = useParams<{ id: string }>();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>(); // типизируем dispatch
   const trade = useSelector((state: any) => state.trades.currentTrade);
   const user = useSelector((state: any) => state.auth.user);
 
